@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests_pw/login.spec.ts:17:5 › AI засвар — demo-v2.html (503ms)
+
+  1 passed (2.1s)
