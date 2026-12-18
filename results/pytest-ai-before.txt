@@ -1,0 +1,188 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0 -- /Users/belguteitsogbayar/Documents/Codex/2026-12-18/h/outputs/lab14-ai-qa/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/belguteitsogbayar/Documents/Codex/2026-12-18/h/outputs/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 22 items
+
+tests_ai/test_validators.py::test_email[valid] PASSED                    [  4%]
+tests_ai/test_validators.py::test_email[subdomain] PASSED                [  9%]
+tests_ai/test_validators.py::test_email[empty] PASSED                    [ 13%]
+tests_ai/test_validators.py::test_email[missing-at] PASSED               [ 18%]
+tests_ai/test_validators.py::test_email[multiple-at] FAILED              [ 22%]
+tests_ai/test_validators.py::test_email[dot-only-before-at] FAILED       [ 27%]
+tests_ai/test_validators.py::test_email[empty-domain] FAILED             [ 31%]
+tests_ai/test_validators.py::test_email[empty-local] FAILED              [ 36%]
+tests_ai/test_validators.py::test_email[blocked-domain] PASSED           [ 40%]
+tests_ai/test_validators.py::test_email[similar-domain] PASSED           [ 45%]
+tests_ai/test_validators.py::test_email[distinct-subdomain] PASSED       [ 50%]
+tests_ai/test_validators.py::test_email[blocked-uppercase] FAILED        [ 54%]
+tests_ai/test_validators.py::test_email[literal-dot-rule] PASSED         [ 59%]
+tests_ai/test_validators.py::test_password_strength[empty] PASSED        [ 63%]
+tests_ai/test_validators.py::test_password_strength[mixed-length-7] PASSED [ 68%]
+tests_ai/test_validators.py::test_password_strength[mixed-length-8] PASSED [ 72%]
+tests_ai/test_validators.py::test_password_strength[mixed-length-9] PASSED [ 77%]
+tests_ai/test_validators.py::test_password_strength[letters-only] PASSED [ 81%]
+tests_ai/test_validators.py::test_password_strength[digits-only] PASSED  [ 86%]
+tests_ai/test_validators.py::test_password_strength[symbols-only] PASSED [ 90%]
+tests_ai/test_validators.py::test_password_strength[letters-digits-symbols] PASSED [ 95%]
+tests_ai/test_validators.py::test_password_strength[cyrillic-letters] PASSED [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_email[multiple-at] ____________________________
+
+email = 'a@b@c.co', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            pytest.param("a@b.co", True, id="valid"),
+            pytest.param("a.b@dept.example.org", True, id="subdomain"),
+            pytest.param("", False, id="empty"),
+            pytest.param("a.b", False, id="missing-at"),
+            pytest.param("a@b@c.co", False, id="multiple-at"),
+            pytest.param("first.last@localhost", False, id="dot-only-before-at"),
+            pytest.param("a@", False, id="empty-domain"),
+            pytest.param("@b.co", False, id="empty-local"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+            pytest.param("a@mytest.com", True, id="similar-domain"),
+            pytest.param("a@sub.test.com", True, id="distinct-subdomain"),
+            # Домэйны хоригийг том, жижиг үсгээс үл хамааруулж хэрэглэнэ.
+            pytest.param("A@TEST.COM", False, id="blocked-uppercase"),
+            # Дүрэм 2 нь цэгийн байрлал болон өмнөх хэсгийн уртыг заагаагүй.
+            pytest.param("a@.com", True, id="literal-dot-rule"),
+        ],
+    )
+    def test_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b@c.co')
+
+tests_ai/test_validators.py:29: AssertionError
+________________________ test_email[dot-only-before-at] ________________________
+
+email = 'first.last@localhost', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            pytest.param("a@b.co", True, id="valid"),
+            pytest.param("a.b@dept.example.org", True, id="subdomain"),
+            pytest.param("", False, id="empty"),
+            pytest.param("a.b", False, id="missing-at"),
+            pytest.param("a@b@c.co", False, id="multiple-at"),
+            pytest.param("first.last@localhost", False, id="dot-only-before-at"),
+            pytest.param("a@", False, id="empty-domain"),
+            pytest.param("@b.co", False, id="empty-local"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+            pytest.param("a@mytest.com", True, id="similar-domain"),
+            pytest.param("a@sub.test.com", True, id="distinct-subdomain"),
+            # Домэйны хоригийг том, жижиг үсгээс үл хамааруулж хэрэглэнэ.
+            pytest.param("A@TEST.COM", False, id="blocked-uppercase"),
+            # Дүрэм 2 нь цэгийн байрлал болон өмнөх хэсгийн уртыг заагаагүй.
+            pytest.param("a@.com", True, id="literal-dot-rule"),
+        ],
+    )
+    def test_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('first.last@localhost')
+
+tests_ai/test_validators.py:29: AssertionError
+___________________________ test_email[empty-domain] ___________________________
+
+email = 'a@', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            pytest.param("a@b.co", True, id="valid"),
+            pytest.param("a.b@dept.example.org", True, id="subdomain"),
+            pytest.param("", False, id="empty"),
+            pytest.param("a.b", False, id="missing-at"),
+            pytest.param("a@b@c.co", False, id="multiple-at"),
+            pytest.param("first.last@localhost", False, id="dot-only-before-at"),
+            pytest.param("a@", False, id="empty-domain"),
+            pytest.param("@b.co", False, id="empty-local"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+            pytest.param("a@mytest.com", True, id="similar-domain"),
+            pytest.param("a@sub.test.com", True, id="distinct-subdomain"),
+            # Домэйны хоригийг том, жижиг үсгээс үл хамааруулж хэрэглэнэ.
+            pytest.param("A@TEST.COM", False, id="blocked-uppercase"),
+            # Дүрэм 2 нь цэгийн байрлал болон өмнөх хэсгийн уртыг заагаагүй.
+            pytest.param("a@.com", True, id="literal-dot-rule"),
+        ],
+    )
+    def test_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@')
+
+tests_ai/test_validators.py:29: AssertionError
+___________________________ test_email[empty-local] ____________________________
+
+email = '@b.co', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            pytest.param("a@b.co", True, id="valid"),
+            pytest.param("a.b@dept.example.org", True, id="subdomain"),
+            pytest.param("", False, id="empty"),
+            pytest.param("a.b", False, id="missing-at"),
+            pytest.param("a@b@c.co", False, id="multiple-at"),
+            pytest.param("first.last@localhost", False, id="dot-only-before-at"),
+            pytest.param("a@", False, id="empty-domain"),
+            pytest.param("@b.co", False, id="empty-local"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+            pytest.param("a@mytest.com", True, id="similar-domain"),
+            pytest.param("a@sub.test.com", True, id="distinct-subdomain"),
+            # Домэйны хоригийг том, жижиг үсгээс үл хамааруулж хэрэглэнэ.
+            pytest.param("A@TEST.COM", False, id="blocked-uppercase"),
+            # Дүрэм 2 нь цэгийн байрлал болон өмнөх хэсгийн уртыг заагаагүй.
+            pytest.param("a@.com", True, id="literal-dot-rule"),
+        ],
+    )
+    def test_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@b.co')
+
+tests_ai/test_validators.py:29: AssertionError
+________________________ test_email[blocked-uppercase] _________________________
+
+email = 'A@TEST.COM', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            pytest.param("a@b.co", True, id="valid"),
+            pytest.param("a.b@dept.example.org", True, id="subdomain"),
+            pytest.param("", False, id="empty"),
+            pytest.param("a.b", False, id="missing-at"),
+            pytest.param("a@b@c.co", False, id="multiple-at"),
+            pytest.param("first.last@localhost", False, id="dot-only-before-at"),
+            pytest.param("a@", False, id="empty-domain"),
+            pytest.param("@b.co", False, id="empty-local"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+            pytest.param("a@mytest.com", True, id="similar-domain"),
+            pytest.param("a@sub.test.com", True, id="distinct-subdomain"),
+            # Домэйны хоригийг том, жижиг үсгээс үл хамааруулж хэрэглэнэ.
+            pytest.param("A@TEST.COM", False, id="blocked-uppercase"),
+            # Дүрэм 2 нь цэгийн байрлал болон өмнөх хэсгийн уртыг заагаагүй.
+            pytest.param("a@.com", True, id="literal-dot-rule"),
+        ],
+    )
+    def test_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('A@TEST.COM')
+
+tests_ai/test_validators.py:29: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_email[multiple-at] - AssertionError:...
+FAILED tests_ai/test_validators.py::test_email[dot-only-before-at] - Assertio...
+FAILED tests_ai/test_validators.py::test_email[empty-domain] - AssertionError...
+FAILED tests_ai/test_validators.py::test_email[empty-local] - AssertionError:...
+FAILED tests_ai/test_validators.py::test_email[blocked-uppercase] - Assertion...
+========================= 5 failed, 17 passed in 0.07s =========================
